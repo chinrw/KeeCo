@@ -12,7 +12,7 @@ import {
   type PeerCertificate
 } from '@keeco/identity';
 import { newEntityId } from '@keeco/ids';
-import { SqliteDatabase } from '@keeco/storage';
+import { SqliteDatabase, sqliteEngine } from '@keeco/storage';
 
 const cleanups: Array<() => Promise<unknown>> = [];
 
@@ -418,8 +418,9 @@ describe('CloudPeerSessionAuthorization exact grant lookup beyond 100 active gra
       );
     }
 
-    const cloudAuth = new CloudPeerSessionAuthorization(db, () => new Date(nowIso));
+    const cloudAuth = new CloudPeerSessionAuthorization(sqliteEngine(db), () => new Date(nowIso));
     const proof = {
+      kind: 'device-resource' as const,
       accountId,
       deviceId,
       generation: 1
